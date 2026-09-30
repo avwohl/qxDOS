@@ -299,7 +299,7 @@ string edits that were not compiled.
 script cannot close.  tests/check_dosiz.sh builds dosiz against this tree and
 runs its fixtures (37/37 on 2026-08-27, 27 of them protected-mode DPMI, with
 zero warnings out of emu88/),
-CLAUDE.md carries the rule, and README.md names the dependency - so a change
+CLAUDE.md carries the rule, and docs/architecture.md names the dependency - so a change
 here can no longer reach dosiz unvalidated by accident.  what is still true:
 the pin lives in dosiz's workflow only (QXDOS_REF, a full 40-character SHA in
 .github/workflows/ci.yml), this repo carries no record of which of its own

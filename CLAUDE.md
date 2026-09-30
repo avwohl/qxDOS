@@ -244,3 +244,6 @@ Objective-C++ bridges, the CoreAudio/`AVAudioSourceNode` path, the
 GameController joystick path, or the DOSBox backend can be run or verified
 there. `emu88/` and `tests/` can be, in full. Everything measured in this file
 was measured on Linux x86_64 with g++ 15.2.
+
+## README stays short
+README.md is at most 150 lines. New detail goes in docs/<topic>.md with a one-line link from the README; never add sections to the README.
