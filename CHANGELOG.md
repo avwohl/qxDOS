@@ -313,9 +313,10 @@ and not for what comes after it.
   They are now accepted with a memory destination, as on a 486 or later; a
   register destination still raises #UD. Checked: `tests/check_dosiz.sh` (dosiz
   builds against this emu88 with 0 warnings, 37/37 fixtures) and the ucpp386
-  program now runs to its own end. `tests/run_suites.sh` was NOT run for this
-  change: `tests/fetch_tests.sh` failed to clone SingleStepTests/80386
-  (network: early EOF), so there was no corpus.
+  program now runs to its own end. `tests/run_suites.sh`, run after the
+  commit (the first corpus fetch failed on the network; the retry worked):
+  all suites passed, SingleStepTests/80386 1758402/1758699 matching the
+  baseline, test386.asm reaches POST 0xFF with the reference output.
 
 - **`FSIN`, `FCOS` and `FPTAN` keep their leading term exact, which closes the
   last x87 item.** THE CORE MOVED and **VALUES MOVED WITH IT**: this changes
