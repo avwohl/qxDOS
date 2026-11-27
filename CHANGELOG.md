@@ -302,6 +302,21 @@ and not for what comes after it.
 
 ### Fixed
 
+- **`LOCK` is accepted on `CMPXCHG`, `XADD` and `CMPXCHG8B`.** THE CORE
+  MOVED: this changes `emu88/emu88.cc`, which dosiz compiles. The LOCK-prefix
+  check (386 behaviour, `lock_ud`) accepted only `BTS`/`BTR`/`BTC` among the
+  two-byte opcodes, so `LOCK CMPXCHG r/m,reg` (0F B0/B1), `LOCK XADD r/m,reg`
+  (0F C0/C1) and `LOCK CMPXCHG8B m64` (0F C7 /1) raised #UD, although the core
+  implements all three. `LOCK XADD` is how an atomic fetch-add is compiled
+  (libc++ reference counts), so a ucpp386 Boost.Test program run as an LE exe
+  under dosiz stopped with "LE client exception 0x06 (#UD invalid opcode)".
+  They are now accepted with a memory destination, as on a 486 or later; a
+  register destination still raises #UD. Checked: `tests/check_dosiz.sh` (dosiz
+  builds against this emu88 with 0 warnings, 37/37 fixtures) and the ucpp386
+  program now runs to its own end. `tests/run_suites.sh` was NOT run for this
+  change: `tests/fetch_tests.sh` failed to clone SingleStepTests/80386
+  (network: early EOF), so there was no corpus.
+
 - **`FSIN`, `FCOS` and `FPTAN` keep their leading term exact, which closes the
   last x87 item.** THE CORE MOVED and **VALUES MOVED WITH IT**: this changes
   `emu88/emu88_f80.h`, which dosiz compiles, and it is not a flags-only change

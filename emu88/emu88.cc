@@ -2347,11 +2347,18 @@ void emu88::execute(void) {
       lock_valid = mem_dest(b0) && (ext_of(b0) == 2 || ext_of(b0) == 3); break;
     case 0xFE: case 0xFF:                          // GRP4/5: only INC(0)/DEC(1)
       lock_valid = mem_dest(b0) && ext_of(b0) <= 1; break;
-    case 0x0F: {                                   // two-byte: BTS/BTR/BTC only
+    case 0x0F: {                                   // two-byte: BTS/BTR/BTC, and the
+                                                   // 486+ CMPXCHG/XADD/CMPXCHG8B this
+                                                   // core implements (LOCK XADD is how
+                                                   // atomic fetch-add is compiled)
       emu88_uint8 m2 = mem->fetch_mem(mem->mask_addr(cb + ip + 1));  // modrm after op2
       switch (b0) {  // b0 == op2
       case 0xAB: case 0xB3: case 0xBB:             // BTS/BTR/BTC r/m,reg
+      case 0xB0: case 0xB1:                        // CMPXCHG r/m,reg
+      case 0xC0: case 0xC1:                        // XADD r/m,reg
         lock_valid = mem_dest(m2); break;
+      case 0xC7:                                   // GRP9: CMPXCHG8B m64 is ext 1
+        lock_valid = mem_dest(m2) && ext_of(m2) == 1; break;
       case 0xBA:                                   // GRP8 imm8: BTS(5)/BTR(6)/BTC(7)
         lock_valid = mem_dest(m2) && ext_of(m2) >= 5; break;
       default: break;
